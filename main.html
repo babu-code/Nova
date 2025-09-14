@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NovaNet — Empowering Businesses Through Next‑Gen Web Applications</title>
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Outfit', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            night: '#0A0F1F',
+            nebula: '#0E1A35',
+            cyber: '#00E0FF',
+            neon: '#5B8CFF',
+            silver: '#D7DBE2'
+          },
+          boxShadow: {
+            glow: '0 0 30px rgba(91,140,255,0.35)',
+            insetGlow: 'inset 0 0 30px rgba(0,224,255,0.15)'
+          },
+          backgroundImage: {
+            grid: "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1px, transparent 1px)"
+          },
+          keyframes: {
+            float: { '0%': { transform: 'translateY(0px)' }, '50%': { transform: 'translateY(-8px)' }, '100%': { transform: 'translateY(0px)' } },
+            pulseRing: { '0%': { transform: 'scale(.33)', opacity: 0.6 }, '80%': { transform: 'scale(1.5)', opacity: 0 }, '100%': { opacity: 0 } }
+          },
+          animation: {
+            float: 'float 6s ease-in-out infinite',
+            pulseRing: 'pulseRing 2s cubic-bezier(0.165, 0.84, 0.44, 1) infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle starfield gradient */
+    .space-gradient {
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,224,255,0.10), transparent 60%),
+                  radial-gradient(1000px 500px at 90% 20%, rgba(91,140,255,0.12), transparent 55%),
+                  radial-gradient(1200px 600px at 50% 100%, rgba(255,255,255,0.05), transparent 60%),
+                  linear-gradient(180deg, #0A0F1F 0%, #0E1A35 100%);
+    }
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    /* Hide focus rings except keyboard */
+    :focus:not(:focus-visible) { outline: none; }
+  </style>
+</head>
+<body class="bg-night text-silver font-sans selection:bg-cyber/20 selection:text-white">
+  <!-- Top gradient glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-64 bg-gradient-to-b from-cyber/15 via-neon/10 to-transparent blur-3xl"></div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-40">
+    <nav class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between glass rounded-b-2xl">
+      <a href="#home" class="flex items-center gap-3 group">
+        <!-- NovaNet Logo (SVG N) -->
+        <div class="relative">
+          <span class="absolute inset-0 rounded-xl bg-cyber/30 blur-md"></span>
+          <svg width="38" height="38" viewBox="0 0 64 64" class="relative z-10">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00E0FF"/>
+                <stop offset="100%" stop-color="#5B8CFF"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="52" height="52" rx="12" fill="url(#g1)" opacity="0.18"/>
+            <path d="M18 45V19h6l16 21V19h6v26h-6L24 24v21h-6z" fill="url(#g1)"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-white font-semibold tracking-wide">NovaNet</div>
+          <div class="text-xs text-silver/70">Next‑Gen Web Applications</div>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#industries" class="hover:text-white transition-colors">Industries</a>
+        <a href="#cases" class="hover:text-white transition-colors">Case Studies</a>
+        <a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        <a href="#contact" class="ml-2 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyber to-neon text-night font-semibold px-4 py-2 shadow-glow hover:shadow-lg hover:opacity-95 transition">
+          <span>Get Started</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h11.586l-4.293 4.293 1.414 1.414L21.414 12l-7.707-7.707-1.414 1.414L16.586 10H5z"/></svg>
+        </a>
+      </div>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-white/5 transition" aria-label="Open menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" class="text-silver">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden mx-4 mt-2 hidden glass rounded-2xl">
+      <div class="px-5 py-4 flex flex-col gap-3 text-sm">
+        <a class="py-2 hover:text-white" href="#about">About</a>
+        <a class="py-2 hover:text-white" href="#services">Services</a>
+        <a class="py-2 hover:text-white" href="#industries">Industries</a>
+        <a class="py-2 hover:text-white" href="#cases">Case Studies</a>
+        <a class="py-2 hover:text-white" href="#testimonials">Testimonials</a>
+        <a class="py-2 hover:text-white" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="space-gradient pt-28">
+    <!-- Hero -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-grid bg-[size:24px_24px] opacity-20"></div>
+      <div class="mx-auto max-w-7xl px-6 py-24 md:py-28 lg:py-32">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs text-silver/80 mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyber animate-pulse"></span>
+              Enterprise-Grade. Secure. Scalable.
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-white">
+              Empowering Businesses Through
+              <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyber to-neon"> Next‑Gen Web Applications</span>
+            </h1>
+            <p class="mt-5 text-silver/80 md:text-lg max-w-xl">
+              NovaNet delivers modern, secure, and high‑performance web platforms for corporations and enterprises worldwide.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row gap-3">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyber to-neon text-night font-semibold px-6 py-3.5 shadow-glow hover:shadow-lg transition">
+                Start Your Project
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h11.586l-4.293 4.293 1.414 1.414L21.414 12l-7.707-7.707-1.414 1.414L16.586 10H5z"/></svg>
+              </a>
+              <a href="#services" class="inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 text-white/90 transition">
+                Explore Services
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+              </a>
+            </div>
+            <div class="mt-10 grid grid-cols-3 gap-6 text-center">
+              <div class="glass rounded-2xl p-4">
+                <div class="text-2xl md:text-3xl font-bold text-white">99.99%</div>
+                <div class="text-xs text-silver/70">Uptime</div>
+              </div>
+              <div class="glass rounded-2xl p-4">
+                <div class="text-2xl md:text-3xl font-bold text-white">200ms</div>
+                <div class="text-xs text-silver/70">Avg. Response</div>
+              </div>
+              <div class="glass rounded-2xl p-4">
+                <div class="text-2xl md:text-3xl font-bold text-white">+120</div>
+                <div class="text-xs text-silver/70">Enterprise Launches</div>
+              </div>
+            </div>
+          </div>
+          <!-- Decorative/Illustration -->
+          <div class="relative">
+            <div class="relative glass rounded-3xl p-1 shadow-glow">
+              <div class="rounded-[20px] bg-gradient-to-b from-white/5 to-white/0 p-8">
+                <div class="relative h-80 md:h-96 flex items-center justify-center">
+                  <!-- 3D-ish orbits -->
+                  <div class="absolute inset-0 opacity-80">
+                    <div class="absolute inset-0 rounded-full border border-cyber/30 animate-[spin_20s_linear_infinite]"></div>
+                    <div class="absolute inset-6 rounded-full border border-neon/25 animate-[spin_30s_linear_infinite_reverse]"></div>
+                    <div class="absolute inset-12 rounded-full border border-white/10 animate-[spin_40s_linear_infinite]"></div>
+                  </div>
+                  <!-- Floating core logo -->
+                  <div class="relative z-10 animate-float">
+                    <div class="absolute -inset-8 rounded-full bg-cyber/20 blur-2xl"></div>
+                    <svg width="140" height="140" viewBox="0 0 64 64" class="drop-shadow">
+                      <defs>
+                        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#00E0FF"/>
+                          <stop offset="100%" stop-color="#5B8CFF"/>
+                        </linearGradient>
+                      </defs>
+                      <rect x="6" y="6" width="52" height="52" rx="14" fill="url(#g2)" opacity="0.18"/>
+                      <path d="M18 45V19h6l16 21V19h6v26h-6L24 24v21h-6z" fill="url(#g2)"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="mt-6 grid grid-cols-3 gap-3 text-xs">
+                  <div class="glass rounded-xl p-3 text-center">
+                    <div class="text-white font-semibold">Security</div>
+                    <div class="text-silver/70">SOC2 Ready</div>
+                  </div>
+                  <div class="glass rounded-xl p-3 text-center">
+                    <div class="text-white font-semibold">Scalability</div>
+                    <div class="text-silver/70">Global Edge</div>
+                  </div>
+                  <div class="glass rounded-xl p-3 text-center">
+                    <div class="text-white font-semibold">Support</div>
+                    <div class="text-silver/70">24/7 SLA</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Soft corner glow -->
+            <div class="absolute -bottom-10 -right-10 w-52 h-52 rounded-full bg-neon/20 blur-3xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mx-auto max-w-7xl px-6 py-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="relative">
+          <div class="absolute -inset-6 rounded-3xl bg-gradient-to-r from-cyber/15 to-neon/15 blur-2xl"></div>
+          <div class="relative glass rounded-3xl p-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-white">About NovaNet</h2>
+            <p class="mt-4 text-silver/80">
+              We architect and deliver secure, scalable, and elegant web applications trusted by enterprises across industries.
+              Our teams blend deep technical expertise with a relentless focus on outcomes.
+            </p>
+            <div class="mt-6 grid sm:grid-cols-3 gap-4">
+              <div class="rounded-2xl p-4 bg-white/5 border border-white/10">
+                <div class="text-white font-semibold">Expertise</div>
+                <div class="text-silver/70 text-sm">Full‑stack, Cloud, DevOps</div>
+              </div>
+              <div class="rounded-2xl p-4 bg-white/5 border border-white/10">
+                <div class="text-white font-semibold">Innovation</div>
+                <div class="text-silver/70 text-sm">Modern tooling & AI</div>
+              </div>
+              <div class="rounded-2xl p-4 bg-white/5 border border-white/10">
+                <div class="text-white font-semibold">Trust</div>
+                <div class="text-silver/70 text-sm">Security & Compliance</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid gap-4">
+          <div class="glass rounded-3xl p-6 flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-cyber/20 text-cyber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l4 4H8l4-4zm6 18H6a2 2 0 0 1-2-2V8h16v10a2 2 0 0 1-2 2z"/></svg>
+            </div>
+            <div>
+              <div class="text-white font-semibold">Enterprise Craftsmanship</div>
+              <p class="text-silver/70 text-sm mt-1">Standards‑driven delivery, rigorous reviews, and performance at scale.</p>
+            </div>
+          </div>
+          <div class="glass rounded-3xl p-6 flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-neon/20 text-neon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zm1 11h-2v-5h2v5zm0 3h-2v-2h2v2z"/></svg>
+            </div>
+            <div>
+              <div class="text-white font-semibold">Security First</div>
+              <p class="text-silver/70 text-sm mt-1">Privacy, compliance, and robust defenses built into every layer.</p>
+            </div>
+          </div>
+          <div class="glass rounded-3xl p-6 flex items-start gap-4">
+            <div class="p-3 rounded-xl bg-white/10 text-white">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12l18-9-9 18-2-7z"/></svg>
+            </div>
+            <div>
+              <div class="text-white font-semibold">Outcome Oriented</div>
+              <p class="text-silver/70 text-sm mt-1">We align to your KPIs and deliver measurable business impact.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="mx-auto max-w-7xl px-6 py-20">
+      <div class="flex items-end justify-between flex-wrap gap-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-white">Services</h2>
+        <span class="text-silver/70 text-sm">From discovery to launch and beyond</span>
+      </div>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <!-- Card -->
+        <div class="group rounded-3xl p-6 bg-white/5 border border-white/10 hover:border-white/20 transition relative overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-cyber/20 blur-3xl group-hover:opacity-100 opacity-0 transition"></div>
+          <div class="p-3 rounded-xl bg-cyber/20 text-cyber w-fit">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v14H3V4zm2 2v10h14V6H5zm-2 14h18v2H3v-2z"/></svg>
+          </div>
+          <div class="mt-4 text-white font-semibold text-lg">Web Application Development</div>
+          <p class="text-silver/70 text-sm mt-2">High‑performance SPAs, portals, and platforms for mission‑critical workflows.</p>
+          <button class="mt-4 inline-flex items-center gap-2 text-cyber hover:text-white transition" data-cta="contact">
+            Get a proposal
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h11.586l-4.293 4.293 1.414 1.414L21.414 12l-7.707-7.707-1.414 1.414L16.586 10H5z"/></svg>
+          </button>
+        </div>
+        <div class="group rounded-3xl p-6 bg-white/5 border border-white/10 hover:border-white/20 transition relative overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-neon/20 blur-3xl group-hover:opacity-100 opacity-0 transition"></div>
+          <div class="p-3 rounded-xl bg-neon/20 text-neon w-fit">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4V6zm0 5h10v2H4v-2zm0 5h16v2H4v-2z"/></svg>
+          </div>
+          <div class="mt-4 text-white font-semibold text-lg">Corporate Solutions</div>
+          <p class="text-silver/70 text-sm mt-2">Intranets, analytics dashboards, and secure internal tools for teams.</p>
+          <button class="mt-4 inline-flex items-center gap-2 text-neon hover:text-white transition" data-cta="contact">
+            Talk to an expert
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h11.586l-4.293 4.293 1.414 1.414L21.414 12l-7.707-7.707-1.414 1.414L16.586 10H5z"/></svg>
+          </button>
+        </div>
+        <div class="group rounded-3xl p-6 bg-white/5 border border-white/10 hover:border-white/20 transition relative overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-white/15 blur-3xl group-hover:opacity-100 opacity-0 transition"></div>
+          <div class="p-3 rounded-xl bg-white/15 text-white w-fit">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 13V7h-8V5h10v8h-2zM4 11h8v2H4v-2zm0 4h16v2H4v-2z"/></svg>
+          </div>
+          <div class="mt-4 text-white font-semibold text-lg">Enterprise Integration</div>
+          <p class="text-silver/70 text-sm mt-2">Connect systems with reliable APIs, SSO, and automated data pipelines.</p>
+          <button class="mt-4 inline-flex items-center gap-2 text-white/90 hover:text-white transition" data-cta="contact">
+            See how it works
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h11.586l-4.293 4.293 1.414 1.414L21.414 12l-7.707-7.707-1.414 1.414L16.586 10H5z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries -->
+    <section id="industries" class="mx-auto max-w-7xl px-6 py-20">
+      <div class="flex items-end justify-between flex-wrap gap-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-white">Industries Served</h2>
+        <span class="text-silver/70 text-sm">Tailored solutions for your domain</span>
+      </div>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Industry badges -->
+        <div class="rounded-2xl p-5 bg-white/5 border border-white/10 hover:border-white/20 transition flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-cyber shadow-glow"></span>
+          <span class="text-white">Corporate</span>
+        </div>
+        <div class="rounded-2xl p-5 bg-white/5 border border-white/10 hover:border-white/20 transition flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-neon shadow-glow"></span>
+          <span class="text-white">Financial</span>
+        </div>
+        <div class="rounded-2xl p-5 bg-white/5 border border-white/10 hover:border-white/20 transition flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-white/80 shadow-glow"></span>
+          <span class="text-white">Healthcare</span>
+        </div>
+        <div class="rounded-2xl p-5 bg-white/5 border border-white/10 hover:border-white/20 transition flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-cyber shadow-glow"></span>
+          <span class="text-white">Retail</span>
+        </div>
+        <div class="rounded-2xl p-5 bg-white/5 border border-white/10 hover:border-white/20 transition flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-neon shadow-glow"></span>
+          <span class="text-white">Technology</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies / Portfolio -->
+    <section id="cases" class="mx-auto max-w-7xl px-6 py-20">
+      <div class="flex items-end justify-between flex-wrap gap-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-white">Case Studies</h2>
+        <div class="flex items-center gap-2">
+          <button id="prevCase" class="p-2 rounded-xl border border-white/10 hover:bg-white/10 transition" aria-label="Previous case">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 7l-5 5 5 5V7z"/></svg>
+          </button>
+          <button id="nextCase" class="p-2 rounded-xl border border-white/10 hover:bg-white/10 transition" aria-label="Next case">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 17l5-5-5-5v10z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 relative">
+        <div id="caseTrack" class="grid grid-cols-1 md:grid-cols-3 gap-6 transition">
+          <!-- Case cards (small sample) -->
+        </div>
+        <div class="mt-6 text-center text-xs text-silver/70" id="casePagination"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="mx-auto max-w-7xl px-6 py-20">
+      <div class="flex items-end justify-between flex-wrap gap-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-white">What Clients Say</h2>
+        <div class="text-silver/70 text-sm">Trusted by business & corporate leaders</div>
+      </div>
+      <div class="mt-8 grid lg:grid-cols-3 gap-6" id="testimonialTrack">
+        <!-- Testimonials will be injected -->
+      </div>
+      <div class="mt-6 flex justify-center gap-2" id="testimonialDots"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="mx-auto max-w-7xl px-6 py-20">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-white">Let’s Talk</h2>
+          <p class="mt-3 text-silver/80">Share your goals. We’ll map a path to value—securely and at speed.</p>
+          <div class="mt-6 space-y-3 text-sm">
+            <div class="flex items-center gap-3">
+              <div class="p-2 rounded-lg bg-white/5 border border-white/10">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v1l10 6 10-6V6a2 2 0 00-2-2z"/><path d="M22 8l-10 6L0 8v10a2 2 0 002 2h20a2 2 0 002-2V8z"/></svg>
+              </div>
+              <a href="mailto:hello@novanet.example" class="hover:text-white transition">hello@novanet.example</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="p-2 rounded-lg bg-white/5 border border-white/10">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.85 21 3 13.15 3 3a1 1 0 011-1h3.49a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.24 1.02l-2.2 2.2z"/></svg>
+              </div>
+              <a href="tel:+10000000000" class="hover:text-white transition">+1 (000) 000‑0000</a>
+            </div>
+          </div>
+
+          <!-- Map (Stylized Placeholder) -->
+          <div class="mt-8 relative glass rounded-3xl p-4">
+            <div class="h-56 rounded-2xl bg-[linear-gradient(135deg,rgba(0,224,255,0.06),rgba(91,140,255,0.06))] border border-white/10 relative overflow-hidden">
+              <div class="absolute inset-0 bg-grid bg-[size:20px_20px] opacity-30"></div>
+              <!-- pulsing pin -->
+              <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                <span class="absolute inline-flex h-10 w-10 rounded-full bg-cyber/30 animate-pulseRing"></span>
+                <span class="relative inline-flex h-3 w-3 rounded-full bg-cyber"></span>
+              </div>
+              <div class="absolute bottom-3 left-3 text-[10px] text-silver/70">
+                Interactive map coming soon
+              </div>
+              <a target="_blank" rel="noopener" href="https://maps.google.com/?q=NovaNet" class="absolute bottom-3 right-3 text-xs text-night font-semibold bg-gradient-to-r from-cyber to-neon px-3 py-1.5 rounded-lg hover:opacity-95 transition">Open in Maps</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-semibold text-white">Contact Form</h3>
+            <span class="text-[11px] px-2 py-1 rounded bg-white/10 border border-white/10">Demo</span>
+          </div>
+          <p class="text-silver/70 text-sm mt-1">This form shows how submitting will feel. You’ll get a friendly confirmation here.</p>
+          <form id="contactForm" class="mt-6 space-y-4">
+            <div>
+              <label class="text-sm text-silver/80">Full Name</label>
+              <input required type="text" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 focus:border-cyber/50 focus:ring-0 px-4 py-3 text-white placeholder:text-silver/50" placeholder="Alex Johnson"/>
+            </div>
+            <div>
+              <label class="text-sm text-silver/80">Work Email</label>
+              <input required type="email" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 focus:border-neon/50 focus:ring-0 px-4 py-3 text-white placeholder:text-silver/50" placeholder="alex@company.com"/>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-sm text-silver/80">Company</label>
+                <input type="text" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 focus:border-cyber/50 focus:ring-0 px-4 py-3 text-white placeholder:text-silver/50" placeholder="Acme Corp"/>
+              </div>
+              <div>
+                <label class="text-sm text-silver/80">Budget</label>
+                <select class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 focus:border-neon/50 focus:ring-0 px-4 py-3 text-white/90">
+                  <option class="bg-nebula">Select</option>
+                  <option class="bg-nebula">$10k–$50k</option>
+                  <option class="bg-nebula">$50k–$250k</option>
+                  <option class="bg-nebula">$250k+</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-sm text-silver/80">Project Goals</label>
+              <textarea rows="4" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 focus:border-white/30 focus:ring-0 px-4 py-3 text-white placeholder:text-silver/50" placeholder="Tell us about the outcomes you want..."></textarea>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyber to-neon text-night font-semibold px-6 py-3.5 shadow-glow hover:shadow-lg transition">
+              Send Message
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9-21-9v7l15 2-15 2v7z"/></svg>
+            </button>
+            <div id="formNote" class="hidden text-xs text-silver/70">Note: This is a demo. Use the email or phone for real inquiries.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-6 py-12 grid md:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2">
+          <svg width="28" height="28" viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00E0FF"/>
+                <stop offset="100%" stop-color="#5B8CFF"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="52" height="52" rx="14" fill="url(#g3)" opacity="0.18"/>
+            <path d="M18 45V19h6l16 21V19h6v26h-6L24 24v21h-6z" fill="url(#g3)"/>
+          </svg>
+          <span class="text-white font-semibold">NovaNet</span>
+        </div>
+        <p class="text-silver/70 text-sm mt-3">Forward‑thinking, technical, and reliable. We build what businesses run on.</p>
+      </div>
+      <div>
+        <div class="text-white font-semibold mb-3">Quick Links</div>
+        <ul class="space-y-2 text-sm">
+          <li><a class="hover:text-white link-underline" href="#about">About</a></li>
+          <li><a class="hover:text-white link-underline" href="#services">Services</a></li>
+          <li><a class="hover:text-white" href="#cases">Case Studies</a></li>
+          <li><a class="hover:text-white" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-semibold mb-3">Legal</div>
+        <ul class="space-y-2 text-sm">
+          <li><a class="hover:text-white" href="#!">Privacy</a></li>
+          <li><a class="hover:text-white" href="#!">Terms</a></li>
+          <li><a class="hover:text-white" href="#!">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-semibold mb-3">Follow</div>
+        <div class="flex items-center gap-3">
+          <a href="#!" class="p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 102.5 6a2.5 2.5 0 002.48-2.5zM3 8h4v12H3zM9 8h3.7v1.7h.05A4.06 4.06 0 0116 8c3.4 0 4 2.24 4 5.15V20h-4v-5.2c0-1.24 0-2.83-1.73-2.83S12 13.3 12 14.7V20H8.99L9 8z"/></svg>
+          </a>
+          <a href="#!" class="p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10" aria-label="Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.8c-.8.4-1.7.6-2.6.8.9-.5 1.6-1.4 1.9-2.4-.9.5-1.9.9-3 .1C17.5 3.5 16.3 3 15 3c-2.6 0-4.6 2.3-4 4.8-3.8-.2-7.3-2-9.6-4.9C.6 5.3 1.2 7 2.8 8c-.7 0-1.4-.2-2-.5 0 2.2 1.6 4.1 3.7 4.6-.7.2-1.4.3-2.1.1.6 1.9 2.4 3.2 4.6 3.2C4.6 17.8 2.3 18.5 0 18.3 2.2 19.7 4.8 20.5 7.6 20.5c9.2 0 14.5-7.9 14.2-15 1-.7 1.7-1.6 2.2-2.7z"/></svg>
+          </a>
+          <a href="#!" class="p-2 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.6-3.37-1.2-3.37-1.2-.45-1.16-1.11-1.47-1.11-1.47-.9-.61.07-.6.07-.6 1 .07 1.53 1.04 1.53 1.04.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .85-.27 2.79 1.02A9.73 9.73 0 0112 6.8a9.7 9.7 0 012.54.34c1.94-1.29 2.79-1.02 2.79-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.91.68 1.83 0 1.32-.01 2.38-.01 2.7 0 .26.18.58.69.48A10 10 0 0012 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="text-center text-xs text-silver/60 pb-8">© <span id="year"></span> NovaNet. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating -->
+  <a href="https://wa.me/10000000000" target="_blank" rel="noopener" class="fixed bottom-5 right-5 group">
+    <div class="relative">
+      <span class="absolute -inset-2 rounded-full bg-neon/25 blur-xl opacity-70 group-hover:opacity-90 transition"></span>
+      <div class="relative w-14 h-14 rounded-full bg-gradient-to-br from-cyber to-neon flex items-center justify-center text-night shadow-glow hover:scale-[1.03] transition">
+        <!-- WhatsApp icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.8 11.8 0 0012.05 0C5.5 0 .2 5.3.2 11.85c0 2.09.55 4.12 1.6 5.92L0 24l6.4-1.67a11.68 11.68 0 005.65 1.44h.01c6.55 0 11.85-5.3 11.85-11.85 0-3.17-1.23-6.14-3.39-8.29zm-8.47 18.2c-1.87 0-3.7-.5-5.3-1.45l-.38-.23-3.8.99 1.02-3.7-.25-.38A9.81 9.81 0 012.24 11.9c0-5.41 4.4-9.81 9.81-9.81 2.62 0 5.09 1.02 6.95 2.87a9.73 9.73 0 012.87 6.94c0 5.41-4.4 9.81-9.81 9.81zm5.39-7.34c-.3-.15-1.73-.85-2-.94-.27-.1-.47-.15-.67.15-.2.3-.77.94-.95 1.14-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.8-1.67-2.1-.17-.3-.02-.46.13-.61.14-.14.3-.35.44-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.53.08-.8.38-.27.3-1.05 1.02-1.05 2.5s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.73-.7 1.98-1.37.24-.67.24-1.26.17-1.37-.07-.11-.27-.17-.57-.32z"/></svg>
+      </div>
+    </div>
+  </a>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden">
+    <div class="glass rounded-2xl px-4 py-3 text-sm flex items-center gap-3">
+      <div class="w-2 h-2 rounded-full bg-cyber animate-pulse"></div>
+      <span class="text-white">Thanks! Your message was received. We’ll get back shortly.</span>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Smooth scroll for anchor links and CTA buttons
+    document.querySelectorAll('a[href^="#"], button[data-cta="contact"]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const href = el.getAttribute('href');
+        const cta = el.getAttribute('data-cta');
+        if (cta === 'contact') {
+          e.preventDefault();
+          document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          mobileMenu?.classList.add('hidden');
+        }
+      });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form demo
+    const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    const formNote = document.getElementById('formNote');
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Show toast
+      toast.classList.remove('hidden');
+      formNote.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+      contactForm.reset();
+    });
+
+    // Case Studies data & slider (simple paging)
+    const caseData = [
+      { id: 'c1', title: 'Global Retail Platform', tag: 'Retail', result: '35% conversion uplift', color: 'from-cyber/15 to-transparent' },
+      { id: 'c2', title: 'Banking Portal Modernization', tag: 'Financial', result: 'Secured 5M users', color: 'from-neon/15 to-transparent' },
+      { id: 'c3', title: 'Healthcare Intake Suite', tag: 'Healthcare', result: '-42% admin time', color: 'from-white/10 to-transparent' },
+      { id: 'c4', title: 'Corporate Analytics Hub', tag: 'Corporate', result: 'Real-time KPIs', color: 'from-cyber/15 to-transparent' },
+      { id: 'c5', title: 'IoT Device Console', tag: 'Technology', result: 'Scales to millions', color: 'from-neon/15 to-transparent' },
+      { id: 'c6', title: 'Partner API Gateway', tag: 'Enterprise', result: '99.99% uptime', color: 'from-white/10 to-transparent' },
+    ];
+    const pageSize = 3;
+    let page = 0;
+    const track = document.getElementById('caseTrack');
+    const pag = document.getElementById('casePagination');
+    function renderCases() {
+      const start = page * pageSize;
+      const end = Math.min(start + pageSize, caseData.length);
+      track.innerHTML = '';
+      caseData.slice(start, end).forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'rounded-3xl p-6 bg-white/5 border border-white/10 hover:border-white/20 transition relative overflow-hidden';
+        card.innerHTML = `
+          <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-gradient-to-br ${c.color} blur-3xl"></div>
+          <div class="text-xs text-silver/70">${c.tag}</div>
+          <div class="mt-1 text-white font-semibold text-lg">${c.title}</div>
+          <div class="mt-2 text-sm text-silver/80">Outcome: ${c.result}</div>
+          <button class="mt-4 inline-flex items-center gap-2 text-cyber hover:text-white transition viewCase" data-id="${c.id}">
+            View details
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h11.586l-4.293 4.293 1.414 1.414L21.414 12l-7.707-7.707-1.414 1.414L16.586 10H5z"/></svg>
+          </button>
+        `;
+        track.appendChild(card);
+      });
+      pag.textContent = `Showing ${start + 1}–${end} of ${caseData.length}`;
+    }
+    renderCases();
+    document.getElementById('prevCase').addEventListener('click', () => {
+      page = (page - 1 + Math.ceil(caseData.length / pageSize)) % Math.ceil(caseData.length / pageSize);
+      renderCases();
+    });
+    document.getElementById('nextCase').addEventListener('click', () => {
+      page = (page + 1) % Math.ceil(caseData.length / pageSize);
+      renderCases();
+    });
+    // Simple detail modal (inline)
+    const modal = document.createElement('div');
+    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center';
+    modal.innerHTML = `
+      <div class="absolute inset-0 bg-black/60"></div>
+      <div class="relative glass max-w-lg mx-6 rounded-3xl p-6">
+        <div class="flex items-center justify-between">
+          <div class="text-white font-semibold">Case Study</div>
+          <button id="closeModal" class="p-2 rounded-lg hover:bg-white/10">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 5.71L12 12.01l-6.29-6.3-1.41 1.42 6.3 6.29-6.3 6.29 1.42 1.41 6.29-6.3 6.29 6.3 1.41-1.42-6.3-6.29 6.3-6.29z"/></svg>
+          </button>
+        </div>
+        <div class="mt-4 text-silver/80 text-sm" id="modalBody">Loading...</div>
+        <div class="mt-6 flex justify-end">
+          <a href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyber to-neon text-night font-semibold px-4 py-2 shadow-glow hover:opacity-95 transition">
+            Discuss similar project
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 12h11.586l-4.293 4.293 1.414 1.414L21.414 12l-7.707-7.707-1.414 1.414L16.586 10H5z"/></svg>
+          </a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    function openModal(id) {
+      const c = caseData.find(x => x.id === id);
+      const body = modal.querySelector('#modalBody');
+      body.innerHTML = `
+        <div class="text-white font-semibold">${c.title}</div>
+        <p class="mt-2">Industry: <span class="text-silver/70">${c.tag}</span></p>
+        <p class="mt-2">Outcome: <span class="text-silver/70">${c.result}</span></p>
+        <p class="mt-3">Overview: NovaNet designed a resilient architecture with robust security controls and efficient developer workflows, delivering measurable value at scale.</p>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.viewCase');
+      if (btn) openModal(btn.dataset.id);
+      if (e.target.id === 'closeModal' || e.target.closest('#closeModal')) closeModal();
+      if (e.target === modal.firstElementChild) closeModal();
+    });
+
+    // Testimonials simple carousel
+    const testimonials = [
+      { id: 't1', quote: 'NovaNet transformed our legacy stack into a modern platform. Performance and security exceeded expectations.', name: 'COO, Global Retailer' },
+      { id: 't2', quote: 'Their team executed flawlessly under tight timelines. A dependable partner for critical initiatives.', name: 'VP Engineering, FinTech' },
+      { id: 't3', quote: 'From discovery to launch, communication and craftsmanship were outstanding.', name: 'Director IT, Healthcare Network' },
+      { id: 't4', quote: 'The analytics hub unlocked new insights across our enterprise.', name: 'Head of Data, Tech Company' },
+    ];
+    let tIndex = 0;
+    const tTrack = document.getElementById('testimonialTrack');
+    const tDots = document.getElementById('testimonialDots');
+    function renderTestimonials() {
+      tTrack.innerHTML = '';
+      const visible = window.innerWidth >= 1024 ? 3 : 1;
+      const slice = [];
+      for (let i = 0; i < visible; i++) {
+        slice.push(testimonials[(tIndex + i) % testimonials.length]);
+      }
+      slice.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'glass rounded-3xl p-6 border border-white/10';
+        card.innerHTML = `
+          <div class="text-white text-sm leading-relaxed">“${t.quote}”</div>
+          <div class="mt-4 text-xs text-silver/70">${t.name}</div>
+        `;
+        tTrack.appendChild(card);
+      });
+      // Dots
+      tDots.innerHTML = '';
+      testimonials.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'w-2.5 h-2.5 rounded-full ' + (i === tIndex % testimonials.length ? 'bg-cyber' : 'bg-white/20');
+        dot.addEventListener('click', () => { tIndex = i; renderTestimonials(); });
+        tDots.appendChild(dot);
+      });
+    }
+    renderTestimonials();
+    window.addEventListener('resize', () => { renderTestimonials(); });
+    setInterval(() => { tIndex = (tIndex + 1) % testimonials.length; renderTestimonials(); }, 4000);
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97ef4e64b08865e7',t:'MTc1Nzg0Njg0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
